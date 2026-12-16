@@ -42,7 +42,7 @@
 - [x] Mimari diyagram (`docs/diagrams/`)
 - [x] Her aşamanın ekran görüntüleri (`docs/screenshots/`)
 - [x] Rapor (`docs/report/ESOF401_Final_Report.docx`)
-- [ ] Kapakta Öğrenci No ve Bölüm alanlarını doldur, son okuma yap
+- [x] Kapakta Öğrenci No ve Bölüm alanlarını doldur
 
 ## Rapor taslağı (10–15 sayfa)
 
