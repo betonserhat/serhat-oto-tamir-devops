@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t{font-size:22px;font-weight:700;fill:#0f172a}
+      .s{font-size:16px;fill:#475569}
+      .h{font-size:26px;font-weight:700;fill:#0f172a}
+      .l{font-size:15px;fill:#334155}
+      .lo{font-size:15px;fill:#b45309;font-weight:700}
+      .box{rx:12;stroke-width:2}
+      .ln{stroke:#334155;stroke-width:2.2;fill:none;marker-end:url(#a)}
+      .lno{stroke:#b45309;stroke-width:2.2;fill:none;stroke-dasharray:8 6;marker-end:url(#ag)}
+    </style>
+  </defs>
+  <rect width="1600" height="980" fill="#ffffff"/>
+
+  <!-- ===== Başlık ===== -->
+  <text x="800" y="44" text-anchor="middle" class="h">Serhat Oto Tamir — Package, Deploy and Observe Architecture</text>
+
+  <!-- ===== Sol: CI/CD ===== -->
+  <rect x="30" y="80" width="560" height="860" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="114" class="t">CI/CD — GitHub</text>
+
+  <rect x="70" y="140" width="480" height="70" class="box" fill="#ffffff" stroke="#64748b"/>
+  <text x="310" y="172" text-anchor="middle" class="t">Developer</text>
+  <text x="310" y="196" text-anchor="middle" class="s">git push → main</text>
+
+  <rect x="70" y="250" width="480" height="70" class="box" fill="#ffffff" stroke="#64748b"/>
+  <text x="310" y="282" text-anchor="middle" class="t">GitHub repo</text>
+  <text x="310" y="306" text-anchor="middle" class="s">betonserhat/serhat-oto-tamir-devops</text>
+
+  <rect x="70" y="360" width="480" height="420" class="box" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="310" y="392" text-anchor="middle" class="t">GitHub Actions — ci-cd.yml</text>
+  <rect x="100" y="415" width="200" height="80" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="200" y="448" text-anchor="middle" class="l" font-weight="700">1. backend</text>
+  <text x="200" y="472" text-anchor="middle" class="l">mvnw verify (JDK 21)</text>
+  <rect x="320" y="415" width="200" height="80" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="420" y="448" text-anchor="middle" class="l" font-weight="700">2. frontend</text>
+  <text x="420" y="472" text-anchor="middle" class="l">npm ci · lint · build</text>
+  <rect x="100" y="545" width="420" height="95" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="310" y="577" text-anchor="middle" class="l" font-weight="700">3. images (matrix: backend, frontend)</text>
+  <text x="310" y="601" text-anchor="middle" class="l">docker build → Trivy scan → push</text>
+  <text x="310" y="623" text-anchor="middle" class="s">tags: :&lt;commit-sha&gt; and :latest</text>
+  <rect x="100" y="670" width="420" height="90" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="310" y="702" text-anchor="middle" class="l" font-weight="700">4. smoke-test</text>
+  <text x="310" y="726" text-anchor="middle" class="l">docker compose up --wait → smoke-test.sh</text>
+  <text x="310" y="748" text-anchor="middle" class="s">6 checks: health, metrics, UI, API, Prometheus, Grafana</text>
+  <path d="M200 495 L270 545" class="ln"/>
+  <path d="M420 495 L350 545" class="ln"/>
+  <path d="M545 455 C575 455 575 715 525 715" class="ln"/>
+
+  <rect x="70" y="830" width="480" height="80" class="box" fill="#fffbeb" stroke="#d97706"/>
+  <text x="310" y="864" text-anchor="middle" class="t">GitHub Container Registry</text>
+  <text x="310" y="890" text-anchor="middle" class="s">ghcr.io/betonserhat/serhat-oto-tamir-{backend,frontend}</text>
+
+  <path d="M310 210 L310 248" class="ln"/>
+  <path d="M310 320 L310 358" class="ln"/>
+  <path d="M80 592 C40 650 40 830 68 860" class="ln"/>
+  <text x="50" y="740" class="s" transform="rotate(-90 50 740)">push</text>
+
+  <!-- ===== Sağ: Docker host ===== -->
+  <rect x="640" y="80" width="930" height="860" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="660" y="114" class="t">Docker host — docker compose (network: serhat-oto-tamir_default)</text>
+
+  <rect x="680" y="140" width="250" height="70" class="box" fill="#ffffff" stroke="#64748b"/>
+  <text x="805" y="172" text-anchor="middle" class="t">User</text>
+  <text x="805" y="196" text-anchor="middle" class="s">browser</text>
+
+  <rect x="680" y="270" width="380" height="110" class="box" fill="#ecfdf5" stroke="#059669"/>
+  <text x="870" y="304" text-anchor="middle" class="t">frontend — Nginx 1.27</text>
+  <text x="870" y="330" text-anchor="middle" class="l">React build (static) · SPA fallback</text>
+  <text x="870" y="354" text-anchor="middle" class="l">/api/* → reverse proxy · host :3000</text>
+
+  <rect x="680" y="470" width="380" height="120" class="box" fill="#ecfdf5" stroke="#059669"/>
+  <text x="870" y="504" text-anchor="middle" class="t">backend — Spring Boot 3.4</text>
+  <text x="870" y="530" text-anchor="middle" class="l">REST API · JWT · JRE 21 · :8085</text>
+  <text x="870" y="554" text-anchor="middle" class="l">/actuator/health · /actuator/prometheus</text>
+  <text x="870" y="576" text-anchor="middle" class="s">volume: uploads</text>
+
+  <rect x="680" y="690" width="380" height="100" class="box" fill="#ecfdf5" stroke="#059669"/>
+  <text x="870" y="724" text-anchor="middle" class="t">db — PostgreSQL 16</text>
+  <text x="870" y="750" text-anchor="middle" class="l">internal network only (no host port)</text>
+  <text x="870" y="774" text-anchor="middle" class="s">volume: db-data · healthcheck: pg_isready</text>
+
+  <rect x="1150" y="470" width="380" height="120" class="box" fill="#fdf2f8" stroke="#db2777"/>
+  <text x="1340" y="504" text-anchor="middle" class="t">Prometheus 2.55</text>
+  <text x="1340" y="530" text-anchor="middle" class="l">scrape every 15 s · host :9090</text>
+  <text x="1340" y="554" text-anchor="middle" class="l">alerts.yml: BackendDown, HighErrorRate,</text>
+  <text x="1340" y="576" text-anchor="middle" class="l">HighHeapUsage</text>
+
+  <rect x="1150" y="270" width="380" height="110" class="box" fill="#fdf2f8" stroke="#db2777"/>
+  <text x="1340" y="304" text-anchor="middle" class="t">Grafana 11.3</text>
+  <text x="1340" y="330" text-anchor="middle" class="l">provisioned datasource + dashboard</text>
+  <text x="1340" y="354" text-anchor="middle" class="l">10 panels · host :3001</text>
+
+  <rect x="1150" y="140" width="380" height="70" class="box" fill="#ffffff" stroke="#64748b"/>
+  <text x="1340" y="172" text-anchor="middle" class="t">Operator / Developer</text>
+  <text x="1340" y="196" text-anchor="middle" class="s">watches dashboards</text>
+
+  <!-- akışlar -->
+  <path d="M805 210 L805 268" class="ln"/>
+  <text x="815" y="245" class="l">HTTP :3000</text>
+  <path d="M870 380 L870 468" class="ln"/>
+  <text x="880" y="430" class="l">/api → backend:8085</text>
+  <path d="M870 590 L870 688" class="ln"/>
+  <text x="880" y="645" class="l">JDBC (HikariCP)</text>
+  <path d="M1148 530 L1062 530" class="ln"/>
+  <text x="1070" y="518" class="l">scrape</text>
+  <path d="M1340 380 L1340 468" class="ln" marker-end="none" marker-start="url(#a)"/>
+  <text x="1350" y="430" class="l">PromQL queries</text>
+  <path d="M1340 210 L1340 268" class="ln"/>
+  <text x="1350" y="245" class="l">HTTP :3001</text>
+
+  <!-- GHCR → host -->
+  <path d="M550 870 L615 870 L615 560 L676 560" class="lno" fill="none"/>
+  <text x="660" y="880" class="lo">Deploy: docker compose pull (IMAGE_PREFIX=ghcr.io/…)</text>
+  <text x="660" y="904" class="lo">or from source: docker compose up -d --build</text>
+
+  <!-- Gizli değerler notu -->
+  <rect x="1150" y="690" width="380" height="100" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="1340" y="724" text-anchor="middle" class="t">.env (never committed)</text>
+  <text x="1340" y="750" text-anchor="middle" class="l">DB password · JWT_SECRET · admin ·</text>
+  <text x="1340" y="774" text-anchor="middle" class="l">Grafana password → .env.example template</text>
+</svg>

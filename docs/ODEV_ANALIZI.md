@@ -32,16 +32,17 @@
 
 ## Yapılacaklar
 
-- [ ] Tek repo (monorepo) oluştur, GitHub'a public olarak push et
+- [x] Tek repo (monorepo) oluştur, GitHub'a public olarak push et
 - [x] `backend/Dockerfile` (multi-stage: Maven build → JRE 21)
 - [x] `frontend/Dockerfile` (multi-stage: Node build → Nginx)
 - [x] `docker-compose.yml` (postgres + backend + frontend + prometheus + grafana)
 - [x] Backend'e `spring-boot-starter-actuator` + `micrometer-registry-prometheus` ekle
 - [x] `.github/workflows/ci-cd.yml`
 - [x] Grafana datasource + dashboard provisioning
-- [ ] Mimari diyagram (`docs/diagrams/`)
-- [ ] Her aşamanın ekran görüntüleri (`docs/screenshots/`)
-- [ ] Rapor (`docs/report/`), kapak sayfası doldurulmuş olarak
+- [x] Mimari diyagram (`docs/diagrams/`)
+- [x] Her aşamanın ekran görüntüleri (`docs/screenshots/`)
+- [x] Rapor (`docs/report/ESOF401_Final_Report.docx`)
+- [ ] Kapakta Öğrenci No ve Bölüm alanlarını doldur, son okuma yap
 
 ## Rapor taslağı (10–15 sayfa)
 
