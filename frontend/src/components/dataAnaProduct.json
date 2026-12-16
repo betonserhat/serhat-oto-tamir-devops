@@ -1,0 +1,38 @@
+{
+  "dataAnaProduct": {
+    "topSmallTitle": "| Aracın bakımı, bizim işimiz!",
+    "titleFull": "Oto Yedek Parça",
+    "titleDev": "Aracınıza uygun",
+    "titleItalic": "doğru parça",
+    "titleDev2": "burada.",
+    "desc": "Motor, fren, filtre, aydınlatma, akü ve daha fazlası... Serhat Oto Tamir'da ihtiyacın olan yedek parçayı kolayca bul, güvenle sipariş ver. Aracını yolda bırakma!",
+    "link": "/kategoriler",
+    "buttonText": "Parçaları Keşfet",
+    "categories": [
+      {
+        "icon": "engine",
+        "name": "Motor Parçaları"
+      },
+      {
+        "icon": "brake",
+        "name": "Fren Sistemi"
+      },
+      {
+        "icon": "filter",
+        "name": "Filtreler"
+      },
+      {
+        "icon": "light",
+        "name": "Aydınlatma"
+      },
+      {
+        "icon": "battery",
+        "name": "Akü & Elektrik"
+      },
+      {
+        "icon": "oil",
+        "name": "Yağ & Sıvılar"
+      }
+    ]
+  }
+}

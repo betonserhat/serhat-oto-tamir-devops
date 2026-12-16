@@ -1,0 +1,25 @@
+{
+  "dataSlider": [
+    {
+      "icon": "build",
+      "theme": "s1",
+      "title": "Aracınız İçin Doğru Parça",
+      "subTitle": "Serhat Oto Tamir ile yedek parça bir tık uzağınızda!",
+      "img": "/images/slider/s1.jpg"
+    },
+    {
+      "icon": "settings",
+      "theme": "s2",
+      "title": "Motordan Frene, Her Parça",
+      "subTitle": "Geniş ürün yelpazesi, uygun fiyat, güvenli alışveriş.",
+      "img": "/images/slider/s2.jpg"
+    },
+    {
+      "icon": "shipping",
+      "theme": "s3",
+      "title": "Hızlı ve Güvenli Teslimat",
+      "subTitle": "Siparişin özenle paketlenip kapına gelsin.",
+      "img": "/images/slider/s3.jpg"
+    }
+  ]
+}

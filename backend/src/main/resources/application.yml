@@ -1,0 +1,91 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: serhat-oto-tamir
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 10MB
+
+  # http://localhost:8080/oauth2/authorization/google
+  # Datasource Configuration (Veritabanı Bağlantısı)
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: HikariPool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 600000
+      connection-timeout: 30000
+
+
+  # JPA Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+logging:
+  pattern:
+    console: ${LOGPATTERN_CONSOLE}
+  level:
+    org.springframework:
+      security: ${SPRING_SECURITY_LOG_LEVEL}
+      web: DEBUG
+
+upload:
+  file:
+    dir: ${UPLOAD_FILE_DIR:src/main/resources/uploads/}
+    url: ${UPLOAD_FILE_URL:http://localhost:8085/api/v1/upload/}
+    product:
+      size: 104857600
+
+cookie:
+  refreshTokenCookie:
+    secure: ${REFRESH_TOKEN_SECURE}
+    refreshmaxAge: ${REFRESH_TOKEN_MAX_AGE}
+    sameSite: ${REFRESH_TOKEN_SAME_SITE}
+    path: /api/v1/auth
+
+jwt:
+  accessExp: ${JWT_ACCESS_EXP}
+  refreshAge: ${JWT_REFRESH_AGE}
+  secret: ${JWT_SECRET}
+  jwtheader: Authorization
+
+regex:
+  email: ".*"
+  password: ".*"
+
+domain:
+  name: ${DOMAIN_NAME}
+  namewww: ${DOMAIN_NAMEWWW}
+
+server:
+  port: ${SERVER_PORT}
+
+# Gözlemleme (Prometheus + Grafana)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

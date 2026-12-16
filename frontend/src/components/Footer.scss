@@ -1,0 +1,133 @@
+footer.footer {
+  margin-top: 3rem;
+  padding-top: 4.5rem;
+  background: $dark-color;
+  color: #c9ced6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $accent-color);
+  }
+
+  span,
+  p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footerItem {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+
+    h3 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    hr {
+      width: 36px;
+      height: 3px;
+      border: none;
+      border-radius: 3px;
+      background: $primary-color;
+      margin-top: -0.4rem;
+    }
+
+    .logo img {
+      width: auto;
+      height: 56px;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .metin p {
+      color: #9aa1ad;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footerHizmet li a span {
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .footerHizmet li a:hover span {
+      color: #fff;
+      padding-left: 6px;
+    }
+
+    .sag a,
+    .sag .yeap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      transition: color 0.2s;
+
+      svg {
+        flex-shrink: 0;
+        padding: 7px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: $primary-color;
+      }
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  .bottomEnd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+
+    p {
+      font-size: 0.82rem;
+      color: #7d8491;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  footer.footer .container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

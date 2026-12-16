@@ -1,0 +1,107 @@
+.projeCard {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-md;
+    border-color: transparent;
+
+    .img img {
+      transform: scale(1.06);
+    }
+
+    .titleCard h4 {
+      color: $primary-color;
+    }
+  }
+
+  .img {
+    width: 100%;
+    overflow: hidden;
+    background: #eef0f3;
+
+    img {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  .detayCard {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem 1.2rem;
+
+    .desc {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+
+      .titleCard h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.35;
+        transition: color 0.2s;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+
+      p {
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: $muted;
+        word-break: break-word;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .cardRight {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding-top: 0.7rem;
+        border-top: 1px dashed $border;
+
+        .comparePrice {
+          order: 1;
+          font-size: 1.15rem;
+          font-weight: 800;
+          color: $primary-color;
+        }
+
+        .salePrice {
+          order: 2;
+          font-size: 0.82rem;
+          color: #9aa1ad;
+          text-decoration: line-through;
+        }
+      }
+    }
+  }
+}

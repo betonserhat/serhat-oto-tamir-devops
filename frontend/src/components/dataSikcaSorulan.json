@@ -1,0 +1,28 @@
+{
+  "faqs": [
+    {
+      "question": "Parçanın aracıma uyup uymadığını nasıl anlarım?",
+      "answer": "Ürün sayfasındaki açıklamayı kontrol edebilir, emin olamadığın durumlarda araç marka, model ve şasi bilgini WhatsApp hattımıza veya iletişim sayfamıza yazarak uyumluluk desteği alabilirsin."
+    },
+    {
+      "question": "Ürünleriniz orijinal mi, yan sanayi mi?",
+      "answer": "Serhat Oto Tamir'da orijinal ve kaliteli yan sanayi parçalar bulunur. Her ürünün açıklamasında marka ve parça bilgisi yer alır."
+    },
+    {
+      "question": "Yanlış aldığım parçayı değiştirebilir miyim?",
+      "answer": "Evet, teslim aldığın ürünü 14 gün içinde değişim veya iade edebilirsin. Ürün kullanılmamış, montajı yapılmamış ve ambalajı açılmamış olmalıdır."
+    },
+    {
+      "question": "Siparişim ne kadar sürede elime ulaşır?",
+      "answer": "Siparişlerin genellikle 1-3 iş günü içinde kargoya verilir. Türkiye'nin her yerine güvenli teslimat sağlıyoruz."
+    },
+    {
+      "question": "Kargo ücreti ne kadar?",
+      "answer": "Belirli bir tutarın üzerindeki alışverişlerde kargo ücretsizdir. Kampanyalarımızı takip ederek ücretsiz kargo fırsatlarını yakalayabilirsin."
+    },
+    {
+      "question": "Stokta olmayan bir parçayı nasıl temin edebilirim?",
+      "answer": "İhtiyacın olan parça stokta yoksa bizimle iletişime geç, temin edip edemeyeceğimizi ve süresini sana bildirelim."
+    }
+  ]
+}

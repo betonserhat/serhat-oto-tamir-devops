@@ -1,0 +1,61 @@
+.navbar {
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  background: $surface;
+  border-bottom: 1px solid $border;
+
+  .navbarWrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-direction: row-reverse;
+
+    .iconn {
+      cursor: pointer;
+    }
+
+    .navbarLeft {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .navbarRight {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+
+      .avatarTamplate {
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 5px 16px 5px 5px;
+        border-radius: 999px;
+        background: $bg;
+        border: 1px solid $border;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background: $primary-soft;
+        }
+
+        .MuiAvatar-root {
+          width: 34px;
+          height: 34px;
+          background: $primary-color;
+        }
+
+        span {
+          font-size: 0.85rem;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}

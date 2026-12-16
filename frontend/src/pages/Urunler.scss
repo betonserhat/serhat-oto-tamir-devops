@@ -1,0 +1,29 @@
+.projeler {
+  margin-top: 140px;
+
+  .contentProjeler {
+    display: flex;
+    gap: 3rem;
+    flex: 10;
+    padding-top: 2.5rem;
+    align-items: flex-start;
+
+    .contentProjelerRight {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      flex: 8;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .contentProjeler {
+      gap: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 110px;
+    margin-bottom: -2rem;
+  }
+}

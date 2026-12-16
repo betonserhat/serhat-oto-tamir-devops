@@ -1,0 +1,48 @@
+.glide__slide {
+  .postSlide {
+    position: relative;
+    height: 230px;
+
+    border-radius: 15px;
+    background: linear-gradient(160deg, #2a2f36, #111317);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .postIcon {
+      font-size: 4.5rem !important;
+      color: $primary-color;
+      margin-bottom: 1.5rem;
+    }
+
+    .bottomBar {
+      border-bottom-right-radius: 15px;
+      border-bottom-left-radius: 15px;
+      position: absolute;
+      bottom: 0;
+      background-color: rgba(193, 18, 31, 0.9);
+      color: #fff;
+      padding: 15px;
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .postSlide {
+      h4 {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  @media (max-width: 500px) {
+    .postSlide {
+      height: 150px;
+
+      h4 {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}

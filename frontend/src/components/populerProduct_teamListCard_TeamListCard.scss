@@ -1,0 +1,101 @@
+.cardPopuler {
+  border-radius: 15px;
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+
+  .sliderImg {
+    width: 100%;
+    height: auto;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: contain;
+      aspect-ratio: 2 / 3;
+    }
+  }
+
+  .cardSection {
+    align-self: flex-end;
+    padding: 0rem 0.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.7rem;
+
+    .CardTop {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+
+      h4 {
+        font-size: 1rem;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-clamp: 1; /* Modern browsers için */
+        -webkit-line-clamp: 1; /* Safari ve eski tarayıcılar için */
+        white-space: normal;
+
+        @media (max-width: 1024px) {
+          font-size: 1rem;
+        }
+      }
+
+      p {
+        font-style: initial;
+        font-weight: 300;
+        display: inline-block;
+        color: black;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* 3 satır göster */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis; /* Fazla metin için üç nokta */
+        font-size: 0.85rem;
+
+        @media (max-width: 1024px) {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .cardRight {
+      align-self: flex-end;
+      display: flex;
+      flex-direction: column;
+
+      .salePrice {
+        text-decoration: line-through;
+        color: #a24e4e; /* daha soluk göstermek istersen */
+        font-size: 0.75rem;
+      }
+
+      .comparePrice {
+        font-weight: bold;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cardSection {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .cardRight {
+        align-self: flex-start;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+      }
+    }
+  }
+}

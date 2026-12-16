@@ -1,0 +1,171 @@
+.loginAdmin {
+  margin-top: 140px;
+  height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .loginSection {
+    width: 100%;
+    display: flex;
+    gap: 2rem;
+
+    p {
+      font-size: 16px;
+    }
+
+    .loginSectionLeft {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+      height: 30rem;
+      padding: 1.5rem;
+      flex: 3;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2rem;
+      border-radius: 10px;
+
+      .title {
+        display: flex;
+        justify-content: space-between;
+        .socialMedia {
+          display: flex;
+          gap: 1rem;
+        }
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .abc {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        label {
+          min-height: 40px;
+          font-size: 14px;
+          font-weight: bold;
+          color: black;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+
+          input,
+          select {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease;
+
+            &.error {
+              border-color: #dc3545;
+              box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+            }
+            &:focus {
+              border-color: #0056b3;
+            }
+          }
+
+          textarea {
+            width: 60%;
+            height: 100px; /* Yükseklik sabit */
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: none; /* Yeniden boyutlandırmayı devre dışı bırak */
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease;
+
+            &:focus {
+              border-color: #0056b3;
+            }
+
+            &.error {
+              border-color: #dc3545;
+              box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+            }
+          }
+        }
+
+        .buttonContainer {
+          margin-top: 1rem;
+          width: 30%;
+          button {
+            background-color: $primary-color;
+            color: #fff;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 100%;
+          }
+          .disabled {
+            background-color: lightgray;
+            cursor: not-allowed;
+          }
+        }
+
+        .error-message {
+          color: #dc3545;
+          font-size: 12px;
+          margin-top: 10px;
+          font-weight: normal;
+        }
+      }
+    }
+
+    .loginSectionRight {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: linear-gradient(to right, #0d0f12, $primary-color);
+      height: 30rem;
+      padding: 1.5rem;
+      flex: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 1rem;
+      color: whitesmoke;
+      border-radius: 10px;
+
+      .title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .loginSection {
+      flex-direction: column;
+
+      .loginSectionLeft {
+        form {
+          .buttonContainer {
+            width: 100%;
+          }
+        }
+      }
+
+      .loginSectionRight {
+        display: none;
+      }
+    }
+  }
+}

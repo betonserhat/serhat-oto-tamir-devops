@@ -1,0 +1,22 @@
+# --- Gizli bilgiler (ASLA commit'lenmez; şablon: .env.example) ---
+.env
+**/.env
+!**/.env.example
+
+# --- Build çıktıları ---
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# --- Yüklenen dosyalar ---
+backend/src/main/resources/uploads/*
+!backend/src/main/resources/uploads/.gitkeep
+
+# --- OS / editör ---
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# --- Word geçici dosyaları ---
+~$*.docx

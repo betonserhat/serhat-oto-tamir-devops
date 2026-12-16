@@ -1,0 +1,23 @@
+{
+  "title": "Neden Serhat Oto Tamir?",
+  "desc": "Serhat Oto Tamir olarak aracınızın ihtiyacı olan yedek parçayı güvenilir, hızlı ve uygun fiyatla ulaştırıyoruz. Doğru parça, doğru fiyat ve sorunsuz alışveriş deneyimi sunmak önceliğimiz.",
+  "iconImg": "/images/Icon/question-mark.png",
+  "posts": [
+    {
+      "icon": "check",
+      "title": "Kaliteli Ürünler"
+    },
+    {
+      "icon": "car",
+      "title": "Araca Uygun Parça"
+    },
+    {
+      "icon": "shipping",
+      "title": "Güvenli Paketleme"
+    },
+    {
+      "icon": "support",
+      "title": "Müşteri Desteği"
+    }
+  ]
+}

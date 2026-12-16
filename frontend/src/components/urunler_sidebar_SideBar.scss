@@ -1,0 +1,175 @@
+.sidebar {
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 2;
+  z-index: 5;
+  align-self: flex-start;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: 160px;
+
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    h3,
+    h4 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: $border;
+    }
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    ul {
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+
+      li {
+        border-radius: 5px;
+
+        // Subcategories indentation
+        &.sub-category {
+          margin-left: 1.5rem;
+
+          a,
+          .parent-category {
+            font-size: 0.8rem;
+            padding: 8px 10px;
+          }
+        }
+
+        // Subcategories list styling
+        .sub-categories {
+          margin-top: 0.2rem;
+          margin-left: 0;
+          padding-left: 0;
+        }
+
+        button,
+        a,
+        .parent-category {
+          width: 100%;
+          background-color: transparent;
+          &:hover {
+            background-color: $primary-soft;
+            border-radius: 10px;
+          }
+
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px;
+          cursor: pointer;
+
+          span {
+            font-style: none;
+            font-size: 0.87rem;
+            color: black;
+          }
+
+          @media (max-width: 1024px) {
+            &:hover {
+              cursor: default;
+              background-color: inherit;
+            }
+          }
+        }
+
+        // Parent category styling (not clickable)
+        .parent-category {
+          cursor: default;
+          opacity: 0.8;
+
+          &:hover {
+            background-color: transparent !important;
+          }
+        }
+      }
+      .selected {
+        background-color: $primary-soft;
+        border-radius: 10px;
+
+        span {
+          color: $primary-color !important;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  .filter {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    .filterSection {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0rem 1rem;
+      .inputs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        input {
+          width: 70px;
+          padding: 6px;
+          border: 1px solid $border;
+          border-radius: 8px;
+          text-align: center;
+        }
+
+        span {
+          font-size: 0.87rem;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding-left: 16px;
+    border-radius: 0;
+    align-self: auto;
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; /* EKLENDİ */
+    transition: 0.5s;
+    padding-top: calc(126px + 2rem);
+
+    &::-webkit-scrollbar {
+      width: 3px;
+    }
+  }
+}
+
+.sidebar.open {
+  top: 0;
+  left: 0px;
+  z-index: 5;
+}

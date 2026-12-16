@@ -1,0 +1,189 @@
+// Skeleton loading animation keyframes
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.siparis-musteri-skeleton-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .siparis-musteri-skeleton-header {
+    height: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .siparis-musteri-skeleton-title {
+      height: 1.5rem;
+      width: 200px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200px 100%;
+      animation: skeleton-loading 1.5s infinite;
+      border-radius: 4px;
+    }
+  }
+
+  .siparis-musteri-skeleton-divider {
+    margin: 0 0 1.5rem 0;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .siparis-musteri-skeleton-content {
+    overflow-x: auto;
+    width: 100%;
+
+    .siparis-musteri-skeleton-table {
+      width: 100%;
+      min-width: 500px;
+      border-collapse: collapse;
+      table-layout: auto;
+      font-size: 0.85rem;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      .siparis-musteri-skeleton-table-header {
+        background-color: #f8f9fa;
+
+        .siparis-musteri-skeleton-table-row {
+          .siparis-musteri-skeleton-table-cell {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 2px solid #e9ecef;
+            border-right: 1px solid #e9ecef;
+            font-weight: 600;
+            color: #495057;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100px;
+
+            .siparis-musteri-skeleton-header-item {
+              height: 1rem;
+              width: 80px;
+              background: linear-gradient(
+                90deg,
+                #f0f0f0 25%,
+                #e0e0e0 50%,
+                #f0f0f0 75%
+              );
+              background-size: 200px 100%;
+              animation: skeleton-loading 1.5s infinite;
+              border-radius: 4px;
+            }
+          }
+        }
+      }
+
+      .siparis-musteri-skeleton-table-body {
+        .siparis-musteri-skeleton-table-row {
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: #f8f9fa;
+          }
+
+          &:last-child {
+            .siparis-musteri-skeleton-table-cell {
+              border-bottom: none;
+            }
+          }
+
+          .siparis-musteri-skeleton-table-cell {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+            border-right: 1px solid #e9ecef;
+            color: #495057;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 50px;
+            max-width: 130px;
+
+            .siparis-musteri-skeleton-item {
+              height: 1rem;
+              background: linear-gradient(
+                90deg,
+                #f0f0f0 25%,
+                #e0e0e0 50%,
+                #f0f0f0 75%
+              );
+              background-size: 200px 100%;
+              animation: skeleton-loading 1.5s infinite;
+              border-radius: 4px;
+
+              &.siparis-musteri-skeleton-order-code {
+                width: 100px;
+              }
+
+              &.siparis-musteri-skeleton-price {
+                width: 60px;
+              }
+
+              &.siparis-musteri-skeleton-status {
+                width: 80px;
+              }
+
+              &.siparis-musteri-skeleton-date {
+                width: 90px;
+              }
+
+              &.siparis-musteri-skeleton-button {
+                width: 50px;
+                height: 32px;
+                margin: 0 auto;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #888;
+      border-radius: 10px;
+
+      &:hover {
+        background-color: #555;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 900px) {
+  .siparis-musteri-skeleton-container {
+    .siparis-musteri-skeleton-content {
+      .siparis-musteri-skeleton-table {
+        font-size: 0.8rem;
+
+        .siparis-musteri-skeleton-table-header,
+        .siparis-musteri-skeleton-table-body {
+          .siparis-musteri-skeleton-table-row {
+            .siparis-musteri-skeleton-table-cell {
+              padding: 12px 8px;
+              border-right: 1px solid #e9ecef;
+            }
+          }
+        }
+      }
+    }
+  }
+}

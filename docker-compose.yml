@@ -1,0 +1,106 @@
+# Tüm sistem tek komutla:  docker compose up -d --build
+# Gizli değerler kök dizindeki .env dosyasından okunur (şablon: .env.example)
+
+name: serhat-oto-tamir
+
+services:
+  # ---------------- Veritabanı ----------------
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-serhatotamir}
+      POSTGRES_USER: ${POSTGRES_USER:-serhat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env dosyasında tanımlanmalı}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------------- Backend (Spring Boot) ----------------
+  backend:
+    build: ./backend
+    image: ${IMAGE_PREFIX:-serhat-oto-tamir}-backend:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-serhatotamir}
+      DB_USERNAME: ${POSTGRES_USER:-serhat}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET .env dosyasında tanımlanmalı}
+      JWT_ACCESS_EXP: ${JWT_ACCESS_EXP:-900000}
+      JWT_REFRESH_AGE: ${JWT_REFRESH_AGE:-604800000}
+      REFRESH_TOKEN_SECURE: "false"
+      REFRESH_TOKEN_MAX_AGE: ${REFRESH_TOKEN_MAX_AGE:-604800}
+      REFRESH_TOKEN_SAME_SITE: Lax
+      DOMAIN_NAME: ${PUBLIC_URL:-http://localhost:3000}
+      DOMAIN_NAMEWWW: ${PUBLIC_URL:-http://localhost:3000}
+      UPLOAD_FILE_URL: ${PUBLIC_URL:-http://localhost:3000}/api/v1/upload/
+      SPRING_SECURITY_LOG_LEVEL: INFO
+      LOGPATTERN_CONSOLE: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+      DEFAULT_ADMIN_USERNAME: ${DEFAULT_ADMIN_USERNAME:-admin@serhatotamir.com}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:?DEFAULT_ADMIN_PASSWORD .env dosyasında tanımlanmalı}
+      DEFAULT_ADMIN_PHONE: ${DEFAULT_ADMIN_PHONE:-+905550000000}
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "${BACKEND_PORT:-8085}:8085"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8085/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  # ---------------- Frontend (React + Nginx) ----------------
+  frontend:
+    build: ./frontend
+    image: ${IMAGE_PREFIX:-serhat-oto-tamir}-frontend:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+  # ---------------- Gözlemleme ----------------
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD .env dosyasında tanımlanmalı}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  db-data:
+  uploads:
+  prometheus-data:
+  grafana-data:

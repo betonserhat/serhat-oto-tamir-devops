@@ -1,0 +1,16 @@
+{
+  "title": "Güvenle Yol Almak İçin",
+  "desc": "Fren, motor, süspansiyon ve bakım ürünlerinde kaliteli parçaları uygun fiyatla sunuyoruz. Aracınızın performansı ve güvenliği için doğru parçayı seçmenize yardımcı oluyoruz.",
+  "founderData": [
+    {
+      "icon": "brake",
+      "name": "Fren Sistemi",
+      "job": "Balata, disk, hidrolik"
+    },
+    {
+      "icon": "oil",
+      "name": "Bakım Ürünleri",
+      "job": "Yağ, filtre, sıvılar"
+    }
+  ]
+}

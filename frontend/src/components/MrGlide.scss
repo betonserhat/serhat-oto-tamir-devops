@@ -1,0 +1,118 @@
+.glideResim {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .glide__track {
+    width: 100%;
+    height: 100%;
+
+    .glide__slides {
+      height: 100%;
+
+      .glide__slide {
+        width: 100%;
+        height: 100%;
+        margin-left: 0;
+
+        .img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 2 / 3;
+
+          .glide__slide-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border: 1px solid lightgray;
+            aspect-ratio: 2 / 3;
+          }
+        }
+      }
+    }
+  }
+
+  .glide__bullets {
+    position: absolute;
+    bottom: 1rem;
+
+    .glide__bullet {
+      border: 2px solid white;
+      background-color: white; /* Varsayılan arka plan rengi */
+      width: 7px; /* Buton genişliği */
+      height: 7px; /* Buton yüksekliği */
+      border-radius: 50%; /* Yuvarlak buton */
+      margin: 0 3px; /* Butonlar arasındaki boşluk */
+    }
+
+    .glide__bullet--active {
+      border-color: black;
+      background-color: black; /* Aktif olanın arka plan rengi */
+    }
+    @media (min-width: 601px) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .glide__track {
+      .glide__slides {
+        .glide__slide {
+          li {
+            border: none !important;
+          }
+        }
+      }
+    }
+  }
+
+  @media (min-width: 601px) {
+    height: 100px;
+    width: 470px;
+    transform-origin: top left;
+    transform: rotate(90deg) translateY(-100%);
+
+    .glide__track {
+      .glide__slides {
+        display: flex;
+
+        .glide__slide {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .img {
+            width: 100%;
+            height: 100%;
+
+            .glide__slide-img {
+              height: 150px;
+              width: 100px;
+              object-fit: contain;
+              aspect-ratio: 3 / 2;
+              transform: rotate(-90deg) translateX(25%) translateY(17%);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .glide__track {
+      .glide__slides {
+        .glide__slide {
+          li {
+            img {
+              aspect-ratio: 2 / 3;
+            }
+          }
+        }
+      }
+    }
+
+    .glide__arrows {
+      display: none;
+    }
+  }
+}

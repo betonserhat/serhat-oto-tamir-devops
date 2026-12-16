@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-label="Şahin Oto">
+  <path d="M32 3 L58 11 V33 C58 47 46 57 32 61 C18 57 6 47 6 33 V11 Z" fill="#c1121f"/>
+  <path d="M13 30 L32 17 L51 30 V36 L32 23 L13 36 Z" fill="#fff"/>
+  <path d="M20 44 L32 36 L44 44 V49 L32 41 L20 49 Z" fill="#fff"/>
+  <text x="70" y="38" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="30" letter-spacing="1" fill="#14171c">ŞAHİN <tspan fill="#c1121f">OTO</tspan></text>
+  <text x="71" y="55" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" letter-spacing="4.2" fill="#6c757d">YEDEK PARÇA</text>
+</svg>

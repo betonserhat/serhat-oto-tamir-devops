@@ -1,0 +1,165 @@
+.siparis-musteri-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .siparis-musteri-header {
+    height: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+  }
+
+  .siparis-musteri-divider {
+    margin: 0 0 1.5rem 0;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .siparis-musteri-content {
+    overflow-x: auto;
+    width: 100%;
+
+    .siparis-musteri-table {
+      width: 100%;
+      min-width: 500px;
+      border-collapse: collapse;
+      table-layout: auto;
+      font-size: 0.85rem;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      .siparis-musteri-table-header {
+        background-color: #f8f9fa;
+
+        .siparis-musteri-table-row {
+          .siparis-musteri-table-cell {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 2px solid #e9ecef;
+            border-right: 1px solid #e9ecef;
+            font-weight: 600;
+            color: #495057;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100px;
+          }
+        }
+      }
+
+      .siparis-musteri-table-body {
+        .siparis-musteri-table-row {
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: #f8f9fa;
+          }
+
+          &:last-child {
+            .siparis-musteri-table-cell {
+              border-bottom: none;
+            }
+          }
+
+          .siparis-musteri-table-cell {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+            border-right: 1px solid #e9ecef;
+            color: #495057;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 50px;
+            max-width: 130px;
+
+            &.siparis-musteri-col-order-code {
+              font-weight: 500;
+              color: #007bff;
+              max-width: 130px;
+            }
+
+            &.siparis-musteri-col-price {
+              font-weight: 600;
+              color: #28a745;
+            }
+
+            &.siparis-musteri-col-status {
+              font-weight: 500;
+            }
+
+            &.siparis-musteri-col-date {
+              color: #6c757d;
+            }
+
+            &.siparis-musteri-col-actions {
+              text-align: center;
+            }
+          }
+
+          .siparis-musteri-detail-btn {
+            color: black;
+            background-color: transparent;
+            width: 60px;
+          }
+
+          .siparis-musteri-no-orders {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 2rem;
+            background-color: #f8f9fa;
+          }
+        }
+      }
+    }
+
+    &::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #888;
+      border-radius: 10px;
+
+      &:hover {
+        background-color: #555;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 900px) {
+  .siparis-musteri-container {
+    .siparis-musteri-content {
+      .siparis-musteri-table {
+        font-size: 0.8rem;
+
+        .siparis-musteri-table-header,
+        .siparis-musteri-table-body {
+          .siparis-musteri-table-row {
+            .siparis-musteri-table-cell {
+              padding: 12px 8px;
+              border-right: 1px solid #e9ecef;
+            }
+          }
+        }
+      }
+    }
+  }
+}

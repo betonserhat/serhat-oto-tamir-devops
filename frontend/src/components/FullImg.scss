@@ -1,0 +1,42 @@
+.fullImg {
+  background: linear-gradient(120deg, #0d0f12 0%, #1d2127 60%, $primary-color 160%);
+  position: relative;
+  height: 400px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @supports (-webkit-overflow-scrolling: touch) {
+    background-attachment: scroll; /* iOS'ta fixed yerine scroll kullanılır */
+  }
+
+  .fullImgContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 2rem;
+
+    .btn-fullImg {
+      background-color: $primary-color;
+      color: whitesmoke;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+
+    .anaTitle {
+      color: white;
+      .title {
+        display: flex;
+        justify-content: end;
+      }
+      .desc {
+        display: flex;
+        justify-content: end;
+      }
+    }
+  }
+}

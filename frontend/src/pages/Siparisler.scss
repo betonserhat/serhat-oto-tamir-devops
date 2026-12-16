@@ -1,0 +1,361 @@
+.orders-page {
+  padding: 0.5rem 0 2rem;
+
+  .orders-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 0 0.2rem;
+      text-align: left;
+    }
+
+    p {
+      color: $muted;
+      font-size: 0.9rem;
+      margin: 0;
+
+      strong {
+        color: $ink;
+      }
+    }
+
+    .orders-search {
+      min-width: 280px;
+      padding: 11px 14px;
+      border: 1px solid $border;
+      border-radius: 12px;
+      background: $surface;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba(215, 25, 45, 0.12);
+      }
+    }
+  }
+
+  .orders-tabs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    background: $bg;
+    border: 1px solid $border;
+    border-radius: 14px;
+    margin-bottom: 1.4rem;
+
+    button {
+      border: none;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: $muted;
+      cursor: pointer;
+      transition: 0.2s;
+
+      &.active {
+        background: $primary-color;
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(215, 25, 45, 0.3);
+      }
+    }
+  }
+
+  .orders-empty {
+    padding: 4rem 1rem;
+    text-align: center;
+    color: $muted;
+    background: $surface;
+    border: 1px dashed $border;
+    border-radius: $radius;
+  }
+
+  .orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .order-card {
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radius;
+    padding: 1rem 1.3rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+
+    &:hover {
+      box-shadow: $shadow-md;
+      border-color: #f4a1aa;
+    }
+
+    .order-main {
+      display: grid;
+      grid-template-columns: 1.1fr 1.5fr 1.3fr 1fr auto;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .order-code {
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      span {
+        font-weight: 500;
+        font-size: 0.75rem;
+        color: $muted;
+      }
+    }
+
+    .order-customer {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.85rem;
+
+      span {
+        color: $muted;
+        font-size: 0.78rem;
+      }
+    }
+
+    .order-items {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      img {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid $border;
+      }
+
+      em {
+        font-style: normal;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: $muted;
+      }
+
+      .item-count {
+        margin-left: 4px;
+        font-size: 0.78rem;
+        color: $muted;
+      }
+    }
+
+    .order-total {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 1.05rem;
+
+      .badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+
+        &.ok {
+          background: #e7f6ec;
+          color: #15803d;
+        }
+
+        &.cancel {
+          background: $primary-soft;
+          color: $primary-dark;
+        }
+      }
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+
+      button {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid $border;
+        background: $surface;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: 0.2s;
+
+        .icon {
+          font-size: 1.1rem;
+          color: $ink;
+        }
+
+        &:hover {
+          background: $primary-soft;
+          border-color: #f4a1aa;
+
+          .icon {
+            color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .order-card .order-main {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .orders-head .orders-search {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
+.orders-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 21, 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  padding: 1rem;
+
+  .orders-modal {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: $surface;
+    border-radius: $radius-lg;
+    padding: 2rem 2.2rem;
+    box-shadow: $shadow-lg;
+
+    h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .muted {
+      color: $muted;
+      font-size: 0.75rem;
+      margin: 2px 0 1.4rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: $bg;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .order-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+
+      > div {
+        background: $bg;
+        border-radius: $radius-sm;
+        padding: 1rem 1.2rem;
+      }
+
+      h4 {
+        margin: 0 0 6px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: $muted;
+      }
+
+      p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+      }
+    }
+
+    .order-products {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+
+      th {
+        text-align: left;
+        font-size: 0.75rem;
+        color: $muted;
+        padding: 8px;
+        border-bottom: 1px solid $border;
+      }
+
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid $border;
+
+        img {
+          width: 46px;
+          height: 46px;
+          object-fit: cover;
+          border-radius: 8px;
+        }
+      }
+    }
+
+    .order-summary {
+      margin: 1.2rem 0 0 auto;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      > div {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        color: $muted;
+
+        b {
+          color: $ink;
+        }
+      }
+
+      .total {
+        margin-top: 6px;
+        padding-top: 10px;
+        border-top: 1px solid $border;
+        font-size: 1.05rem;
+        color: $ink;
+        font-weight: 800;
+
+        b {
+          color: $primary-color;
+        }
+      }
+    }
+  }
+}

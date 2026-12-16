@@ -1,0 +1,59 @@
+.sliderLeft {
+  max-height: 60vh;
+  width: calc(30% - 1rem);
+  display: grid;
+  flex-direction: column;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.7rem;
+  align-self: stretch;
+
+  .child {
+    border-radius: $radius-lg;
+    position: relative;
+    width: 100%;
+    min-height: 130px;
+    overflow: hidden; // taşmayı engeller
+
+    background: linear-gradient(145deg, #1d2127, #0d0f12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(193, 18, 31, 0.35);
+    }
+
+    &:first-child .textChild {
+      background: linear-gradient(0deg, rgba(109, 10, 18, 0.88) 0%, rgba(193, 18, 31, 0.3) 100%);
+    }
+
+    .childImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: $radius-lg;
+    }
+
+    .textChild {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(13, 15, 18, 0.85) 0%, rgba(13, 15, 18, 0.35) 100%);
+      color: whitesmoke;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    flex-direction: row;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+}

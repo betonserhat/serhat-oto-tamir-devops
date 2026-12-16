@@ -1,0 +1,16 @@
+{
+  "kategori": [
+    {
+      "icon": "build",
+      "title": "Tüm Parçalar",
+      "to": "/kategoriler",
+      "img": "/images/cards/parcalar.jpg"
+    },
+    {
+      "icon": "support",
+      "title": "Bize Ulaşın",
+      "to": "/iletisim",
+      "img": "/images/cards/iletisim.jpg"
+    }
+  ]
+}

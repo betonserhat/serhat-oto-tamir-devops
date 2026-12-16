@@ -1,0 +1,49 @@
+{
+  "company": {
+    "name": "Serhat Oto Tamir",
+    "type": "Şahıs Firması",
+    "fullName": "Serhat Oto Tamir (Şahıs Firması)",
+    "businessArea": "Oto Yedek Parça Sektörü",
+    "address": {
+      "street": "Oto Sanayi Sitesi No: 1",
+      "district": "Adalar",
+      "city": "İstanbul",
+      "fullAddress": "Oto Sanayi Sitesi No: 1 Adalar/İstanbul"
+    },
+    "contact": {
+      "email": "info@serhatotamir.com",
+      "phone": "+90 555 000 00 00"
+    },
+    "dataController": "Serhat Oto Tamir"
+  },
+  "policies": {
+    "effectiveDate": "13.10.2025",
+    "meslekKurallariDate": "13.10.2025"
+  },
+  "services": {
+    "analytics": "Meta (Facebook) Pixel"
+  },
+  "legal": {
+    "kvkkLaw": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)",
+    "consumerLaw": "6502 sayılı Tüketicinin Korunması Hakkında Kanun",
+    "esnafLaw": "5362 sayılı Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu"
+  },
+  "professional": {
+    "chamber": "Yerel Esnaf ve Sanatkârlar Odası",
+    "confederation": "Türkiye Esnaf ve Sanatkârlar Konfederasyonu (TESK)",
+    "teskWebsite": "https://www.tesk.org.tr"
+  },
+  "firmaBilgileri": {
+    "firmaAdi": "Serhat Oto Tamir (Şahıs Firması)",
+    "telefon1": "+90 555 000 00 00",
+    "email": "info@serhatotamir.com",
+    "adres": "Oto Sanayi Sitesi No: 1 Adalar/İstanbul",
+    "ulke": "Türkiye",
+    "sehir": "İstanbul",
+    "semt": "Adalar",
+    "sicilNumarasi": "-",
+    "vergiNo": "-",
+    "vergiDairesi": "-",
+    "kepAdresi": ""
+  }
+}
